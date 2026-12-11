@@ -52,6 +52,5 @@ class Gauge
     bool IsDark(const cv::Mat &img, const cv::Mat &mask) const;
     double AngleDifference(const double base_point, const double mesh_point) const;
     void CreateMask(const cv::Mat &img, cv::Mat &mask, const unsigned int radii) const;
-    inline void InvertImg(cv::Mat &img) const;
     bool ContourEdgePoint(const cv::Mat &img, cv::Point &edge_point) const;
 };

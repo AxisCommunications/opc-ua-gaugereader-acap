@@ -129,7 +129,7 @@ double Gauge::ComputeGaugeValue(const Mat &img) const
     if (IsDark(mat_a, big_mask_))
     {
         // Invert
-        InvertImg(mat_a);
+        bitwise_not(mat_a, mat_a);
     }
     DBG_WRITE_IMG("compute_gauge_value_0_gray_after_dark.jpg", mat_a);
 
@@ -137,7 +137,7 @@ double Gauge::ComputeGaugeValue(const Mat &img) const
     GaussianBlur(mat_a, mat_b, Size(5, 5), 0);
     DBG_WRITE_IMG("compute_gauge_value_1_gaussian_blur.jpg", mat_b);
     adaptiveThreshold(mat_b, mat_a, 255, ADAPTIVE_THRESH_GAUSSIAN_C, THRESH_BINARY, 11, 2);
-    InvertImg(mat_a);
+    bitwise_not(mat_a, mat_a);
     DBG_WRITE_IMG("compute_gauge_value_2_invert.jpg", mat_a);
     Mat kernel(2, 2, CV_8U, 1);
     morphologyEx(mat_a, mat_b, MORPH_CLOSE, kernel);
@@ -233,12 +233,6 @@ void Gauge::CreateMask(const Mat &img, Mat &mask, const unsigned int radii) cons
     }
     ellipse(
         mask, point_center_, Size(radii, radii), 0.0, ellipse_min, ellipse_max, Scalar(255, 255, 255), -1, LINE_8, 0);
-}
-
-inline void Gauge::InvertImg(Mat &img) const
-{
-    img.forEach<Point_<uchar>>(
-        [&img](Point_<uchar> &, const int *position) -> void { img.at<uchar>(position) ^= 0xff; });
 }
 
 bool Gauge::ContourEdgePoint(const Mat &img, Point &edge_point) const
