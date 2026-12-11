@@ -4,10 +4,8 @@
         "setup": {
             "friendlyName": "OPC UA Gauge Reader",
             "appName": "opcuagaugereader",
-
-      "vendor": "joakim.roubert@axis.com",
-      "vendorId": "682ace246a",
-
+            "vendor": "Axis Communications",
+            "vendorId": "1234567890",
             "vendorUrl": "https://www.axis.com/",
             "runMode": "respawn",
             "version": "2.5.4",
