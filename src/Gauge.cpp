@@ -186,26 +186,16 @@ double Gauge::GetDegree(const Point &origo, const Point &point) const
 
 bool Gauge::IsDark(const Mat &img, const Mat &mask) const
 {
-    unsigned int number_of_light_pix = 0;
-    unsigned int number_of_dark_pix = 0;
-    for (auto i = 0; i < img.rows; i++)
-    {
-        for (auto j = 0; j < img.cols; j++)
-        {
-            if (255 == mask.at<uchar>(i, j))
-            {
-                if (100 < img.at<uchar>(i, j))
-                {
-                    number_of_light_pix++;
-                }
-                else
-                {
-                    number_of_dark_pix++;
-                }
-            }
-        }
-    }
+    Mat light_pixels;
+    // Keep pixels brighter than 100, then limit them to the gauge mask.
+    compare(img, Scalar(100), light_pixels, CMP_GT);
+    bitwise_and(light_pixels, mask, light_pixels);
+    const auto number_of_light_pix = countNonZero(light_pixels);
+    const auto number_of_masked_pix = countNonZero(mask);
+    // Every masked pixel not counted as light is dark.
+    const auto number_of_dark_pix = number_of_masked_pix - number_of_light_pix;
 
+    // A strict dark majority is required; ties are considered light.
     return number_of_light_pix < number_of_dark_pix;
 }
 
